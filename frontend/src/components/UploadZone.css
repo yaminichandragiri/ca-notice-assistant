@@ -1,0 +1,94 @@
+/* ── Upload Zone ────────────────────────────────────────────────────── */
+.upload-section {
+  max-width: 640px;
+  margin: 0 auto var(--space-xl);
+}
+
+.upload-zone {
+  position: relative;
+  border: 2px dashed var(--border-accent);
+  border-radius: var(--radius-xl);
+  padding: var(--space-3xl) var(--space-xl);
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  background: var(--bg-glass);
+  outline: none;
+}
+
+.upload-zone:hover,
+.upload-zone:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent-glow);
+  box-shadow: var(--shadow-glow);
+}
+
+.upload-zone--drag {
+  border-color: var(--accent-light);
+  background: rgba(102, 126, 234, 0.1);
+  transform: scale(1.01);
+  box-shadow: var(--shadow-glow), 0 0 60px rgba(102, 126, 234, 0.12);
+}
+
+.upload-zone--loading {
+  pointer-events: none;
+  border-style: solid;
+  border-color: var(--accent);
+  background: rgba(102, 126, 234, 0.06);
+}
+
+.upload-zone__input {
+  display: none;
+}
+
+.upload-zone__icon {
+  color: var(--accent);
+  margin-bottom: var(--space-md);
+  opacity: 0.8;
+  transition: opacity var(--transition-fast);
+}
+
+.upload-zone:hover .upload-zone__icon {
+  opacity: 1;
+}
+
+.upload-zone__text {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: var(--space-xs);
+}
+
+.upload-zone__hint {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.upload-zone__loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.upload-zone__spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid rgba(102, 126, 234, 0.2);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: var(--space-sm);
+}
+
+.upload-zone__error {
+  margin-top: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  background: var(--urgency-critical-bg);
+  color: var(--urgency-critical-text);
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}

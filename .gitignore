@@ -1,0 +1,17 @@
+# Python / FastAPI
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.env
+
+# Database & Uploads
+ca_assistant.db
+uploads/
+
+# Node / React
+node_modules/
+dist/
+build/
+.DS_Store

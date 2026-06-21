@@ -1,0 +1,41 @@
+/* ── Status Badge ──────────────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.badge--uploaded {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+}
+
+.badge--analysed {
+  background: var(--accent-glow);
+  color: var(--accent-light);
+  border: 1px solid rgba(102, 126, 234, 0.2);
+}
+
+.badge--drafted {
+  background: rgba(240, 147, 251, 0.15);
+  color: #f093fb;
+  border: 1px solid rgba(240, 147, 251, 0.2);
+}
+
+.badge--reviewed {
+  background: rgba(79, 172, 254, 0.15);
+  color: #4facfe;
+  border: 1px solid rgba(79, 172, 254, 0.2);
+}
+
+.badge--approved {
+  background: var(--urgency-low-bg);
+  color: var(--urgency-low-text);
+  border: 1px solid rgba(72, 199, 142, 0.2);
+}
