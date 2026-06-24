@@ -32,11 +32,17 @@ class MaskingResult:
 # PAN: 5 uppercase letters + 4 digits + 1 uppercase letter
 _PAN_RE = re.compile(r"\b[A-Z]{5}\d{4}[A-Z]\b")
 
+# TAN: 4 uppercase letters + 5 digits + 1 uppercase letter
+_TAN_RE = re.compile(r"\b[A-Z]{4}\d{5}[A-Z]\b")
+
 # Aadhaar: 12 digits, optionally separated by spaces or hyphens
 _AADHAAR_RE = re.compile(r"\b\d{4}[\s\-]?\d{4}[\s\-]?\d{4}\b")
 
 # GSTIN: 2 digits + PAN (10 chars) + 1 digit + Z + 1 alphanumeric
 _GSTIN_RE = re.compile(r"\b\d{2}[A-Z]{5}\d{4}[A-Z]\d[A-Z\d][Z][A-Z\d]\b")
+
+# DIN: Document Identification Number (typically 20 alphanumeric chars)
+_DIN_RE = re.compile(r"\b(?:DIN|Document\s*Identification\s*Number)[\s\.:-]*([A-Z0-9]{20})\b", re.IGNORECASE)
 
 # Indian mobile: optional +91/0 prefix, then 10 digits starting with 6-9
 _PHONE_RE = re.compile(r"(?:\+91[\s\-]?|0)?[6-9]\d{9}\b")
@@ -62,6 +68,25 @@ def _mask_pan(text: str) -> tuple[str, int]:
         pan = m.group()
         return f"{pan[:2]}***{pan[5:8]}*"
     return _PAN_RE.sub(replacer, text), count
+
+
+def _mask_tan(text: str) -> tuple[str, int]:
+    """Mask TAN numbers: MUMT12345F → MU**XXXF"""
+    count = len(_TAN_RE.findall(text))
+    def replacer(m: re.Match) -> str:
+        tan = m.group()
+        return f"{tan[:2]}**XXX{tan[-1]}"
+    return _TAN_RE.sub(replacer, text), count
+
+
+def _mask_din(text: str) -> tuple[str, int]:
+    """Mask DIN: DIN 20231256000000AAAAAA → DIN 2023********AAAAAA"""
+    count = len(_DIN_RE.findall(text))
+    def replacer(m: re.Match) -> str:
+        din = m.group(1)
+        prefix = m.group(0)[: m.start(1) - m.start(0)]
+        return f"{prefix}{din[:4]}{'*' * 10}{din[-6:]}"
+    return _DIN_RE.sub(replacer, text), count
 
 
 def _mask_aadhaar(text: str) -> tuple[str, int]:
@@ -140,9 +165,18 @@ def mask_pii(text: str) -> MaskingResult:
     if count:
         entities["PAN"] = count
 
+    text, count = _mask_tan(text)
+    if count:
+        entities["TAN"] = count
+
     text, count = _mask_aadhaar(text)
     if count:
         entities["Aadhaar"] = count
+
+    text, count = _mask_din(text)
+    if count:
+        entities["DIN"] = count
+
 
     text, count = _mask_bank_account(text)
     if count:

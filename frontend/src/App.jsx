@@ -13,6 +13,12 @@ export default function App() {
   const [isUploading, setIsUploading] = useState(false);
   const [isAnalysing, setIsAnalysing] = useState(false);
   const [isDrafting, setIsDrafting] = useState(false);
+  const [error, setError] = useState(null);
+
+  const showError = (msg) => {
+    setError(msg);
+    setTimeout(() => setError(null), 5000);
+  };
 
   // Fetch notices on mount
   const fetchNotices = useCallback(async () => {
@@ -66,7 +72,7 @@ export default function App() {
       await handleSelectNotice(activeNotice.id); // refresh full object
       await fetchNotices(); // refresh list
     } catch (e) {
-      alert(e.message);
+      showError(e.message || "Analysis failed");
     } finally {
       setIsAnalysing(false);
     }
@@ -80,7 +86,7 @@ export default function App() {
       await handleSelectNotice(activeNotice.id);
       await fetchNotices();
     } catch (e) {
-      alert(e.message);
+      showError(e.message || "Draft generation failed");
     } finally {
       setIsDrafting(false);
     }
@@ -93,7 +99,7 @@ export default function App() {
       await handleSelectNotice(activeNotice.id);
       await fetchNotices();
     } catch (e) {
-      alert(e.message);
+      showError(e.message || "Status update failed");
     }
   };
 
@@ -103,7 +109,7 @@ export default function App() {
       if (activeNotice?.id === id) setActiveNotice(null);
       await fetchNotices();
     } catch (e) {
-      alert(e.message);
+      showError(e.message || "Failed to delete notice");
     }
   };
 
@@ -112,6 +118,14 @@ export default function App() {
       <Header />
       
       <main className="app-main">
+        {error && (
+          <div className="error-toast animate-fade-in-up">
+            <span className="error-icon">⚠️</span>
+            <span className="error-text">{error}</span>
+            <button className="error-close" onClick={() => setError(null)}>✕</button>
+          </div>
+        )}
+
         {/* Left Sidebar: Notice List */}
         <aside className="app-sidebar">
           <NoticeList 
